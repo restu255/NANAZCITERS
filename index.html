@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NANAZ CHEAT</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top, #2b0033, #0d0014);
+      color: white;
+    }header {
+  background: linear-gradient(90deg, #6a00a3, #a64dff);
+  padding: 20px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  box-shadow: 0 0 20px rgba(166,77,255,0.6);
+}
+
+.container {
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.product {
+  background: rgba(43, 0, 51, 0.8);
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 15px rgba(255,0,255,0.2);
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.product:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 0 25px rgba(200,100,255,0.7);
+}
+
+.product img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.product h2 {
+  margin: 5px 0;
+  color: #e0aaff;
+}
+
+.price {
+  color: #ffccff;
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+.desc {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-bottom: 10px;
+}
+
+button {
+  background: linear-gradient(90deg, #a64dff, #d580ff);
+  border: none;
+  padding: 10px;
+  width: 100%;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+button:hover {
+  opacity: 0.85;
+  transform: scale(1.05);
+}
+
+.payment {
+  display: none;
+  padding: 20px;
+  margin: 20px;
+  background: #2b0033;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255,0,255,0.3);
+  text-align: center;
+}
+
+
+
+.glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle, rgba(255,0,255,0.2), transparent);
+  opacity: 0;
+  transition: 0.3s;
+  pointer-events: none; /* biar ga nutup tombol */
+}
+
+.product:hover .glow {
+  opacity: 1;
+}
+
+  </style>
+</head>
+<body><header>NANAZ CHEAT</header><div class="container" id="menu1">
+  <div class="grid"><div class="product">
+  <div class="glow"></div>
+  <div style="position:absolute; top:10px; left:10px; background:#ff00cc; padding:5px 10px; border-radius:8px; font-size:12px; font-weight:bold; box-shadow:0 0 10px rgba(255,0,200,0.8);">BEST SELLER</div>
+  <img src="drip.jpg">
+  <h2>DRIP CLIENT</h2>
+  <div class="price">Rp 50.000</div>
+  <div class="desc">Cheat premium full fitur + banyak pilihan file.</div>
+  <button onclick="beli('DRIP CLIENT')">BELI</button>
+</div>
+
+<div class="product">
+  <div class="glow"></div>
+  <h2>PATO TEAM APKMOD</h2>
+  <div class="price">Rp 35.000</div>
+  <div class="desc">Ringan, stabil, cocok semua device.</div>
+  <button onclick="beli('PATO TEAM APKMOD')">BELI</button>
+</div>
+
+<div class="product">
+  <div class="glow"></div>
+  <h2>FLUORITE FF IOS</h2>
+  <div class="price">Rp 25.000</div>
+  <div class="desc">Murah + fitur basic buat gameplay santai.</div>
+  <button onclick="beli('FLUORITE FF IOS')">BELI</button>
+</div>
+
+<div class="product">
+  <div class="glow"></div>
+  <h2>FILE</h2>
+  <div class="price">Rp 60.000</div>
+  <div class="desc">Kumpulan berbagai file pilihan terbaik.</div>
+  <button onclick="beli('FILE')">FILE</button>
+</div>
+
+  </div>
+</div><div class="payment" id="menu2">
+  <h2>Menu Pembayaran</h2>
+  <p id="produkDipilih"></p>
+  <h3>Pilih Durasi</h3>
+  <select id="durasi" style="padding:10px; border-radius:8px; width:100%; margin-bottom:15px;">
+    <option value="1 Hari - Rp18.000">DAY 1 - Rp18.000</option>
+    <option value="2 Hari - Rp25.000">DAY 2 - Rp25.000</option>
+    <option value="3 Hari - Rp30.000">DAY 3 - Rp30.000</option>
+    <option value="7 Hari - Rp50.000">DAY 7 - Rp50.000</option>
+    <option value="30 Hari - Rp100.000">DAY 30 - Rp100.000</option>
+  </select>
+  <h3>Pilih Metode Pembayaran</h3>
+<select id="metode" style="padding:10px; border-radius:8px; width:100%; margin-bottom:15px;" onchange="pilihMetode()">
+  <option value="">-- Pilih Pembayaran --</option>
+  <option value="dana">DANA</option>
+  <option value="ovo">OVO</option>
+  <option value="qris">QRIS</option>
+</select><div id="paymentDetail"></div>
+  <p id="ringkasan"></p>
+  <button onclick="kirimWA()" style="margin-top:10px;">Kirim ke WhatsApp</button>
+  <p>Setelah pembayaran, kirim bukti ke admin.</p>
+  <button onclick="kembali()">Kembali</button>
+</div><script>
+  function beli(nama) {
+    document.getElementById('menu1').style.display = 'none';
+    document.getElementById('menu2').style.display = 'block';
+    document.getElementById('produkDipilih').innerText = 'Produk: ' + nama;
+
+    const durasi = document.getElementById('durasi');
+
+    // khusus DRIP CLIENT (pakai harga custom)
+    if (nama === 'DRIP CLIENT') {
+      document.querySelector('#menu2 h3').innerText = 'Drip Client APK MOD 📲';
+      durasi.innerHTML = `
+        <option value="1 Day - Rp18.000">🪙 DAY 1 - Rp 18.000</option>
+        <option value="3 Day - Rp30.000">🪙 DAY 3 - Rp 30.000</option>
+        <option value="7 Day - Rp60.000">🪙 DAY 7 - Rp 60.000</option>
+        <option value="15 Day - Rp100.000">🪙 DAY 15 - Rp 100.000</option>
+        <option value="30 Day - Rp150.000">🪙 DAY 30 - Rp 150.000</option>
+      `;
+
+    // khusus PATO TEAM APK MOD
+    } else if (nama === 'PATO TEAM.APK MOD') {
+      document.querySelector('#menu2 h3').innerText = 'Pato Team APKMOD';
+      durasi.innerHTML = `
+        <option disabled>🔵 Pato Team APKMOD</option>
+        <option value="3 Day - Rp60.000">🪙 DAY 3 - Rp 60.000</option>
+        <option value="7 Day - Rp85.000">🪙 DAY 7 - Rp 85.000</option>
+        <option value="15 Day - Rp130.000">🪙 DAY 15 - Rp 130.000</option>
+        <option value="30 Day - Rp190.000">🪙 DAY 30 - Rp 190.000</option>
+
+        <option disabled>🟠 Pato Team APKMOD</option>
+        <option value="1 Day - Rp37.000">🪙 DAY 1 - Rp 37.000</option>
+        <option value="3 Day - Rp60.000">🪙 DAY 3 - Rp 60.000</option>
+        <option value="7 Day - Rp95.000">🪙 DAY 7 - Rp 95.000</option>
+        <option value="15 Day - Rp160.000">🪙 DAY 15 - Rp 160.000</option>
+        <option value="30 Day - Rp210.000">🪙 DAY 30 - Rp 210.000</option>
+      `;
+
+    // khusus FLUORITE FF IOS
+    } else if (nama === 'FLUORITE FF IOS') {
+      document.querySelector('#menu2 h3').innerText = 'Fluorite FF iOS 🌟';
+      durasi.innerHTML = `
+        <option value="1 Day - Rp50.000">🪙 DAY 1 - Rp 50.000</option>
+        <option value="7 Day - Rp150.000">🪙 DAY 7 - Rp 150.000</option>
+        <option value="31 Day - Rp350.000">🪙 DAY 31 - Rp 350.000</option>
+
+        <option disabled>💻 G-Box Certificate</option>
+        <option value="1 Year - Rp90.000">🗓 1 YEAR - Rp 90.000</option>
+      `;
+
+    } else {
+      document.querySelector('#menu2 h3').innerText = 'Pilih Durasi';
+      durasi.innerHTML = `
+        <option value="1 Hari - Rp18.000">DAY 1 - Rp18.000</option>
+        <option value="2 Hari - Rp25.000">DAY 2 - Rp25.000</option>
+        <option value="3 Hari - Rp30.000">DAY 3 - Rp30.000</option>
+        <option value="7 Hari - Rp50.000">DAY 7 - Rp50.000</option>
+        <option value="30 Hari - Rp100.000">DAY 30 - Rp100.000</option>
+      `;
+    }
+
+    updateRingkasan();
+  }
+
+  function kembali() {
+    document.getElementById('menu1').style.display = 'block';
+    document.getElementById('menu2').style.display = 'none';
+  }
+
+  document.getElementById('durasi').onchange = function() {
+    updateRingkasan();
+  }
+
+  function updateRingkasan() {
+    const produk = document.getElementById('produkDipilih').innerText;
+    const durasi = document.getElementById('durasi').value;
+    document.getElementById('ringkasan').innerText = produk + ' | ' + durasi;
+  }
+
+  // klik di luar popup juga bisa tutup
+  document.getElementById('overlay').onclick = function() {
+    kembali();
+  }
+  function pilihMetode() {
+  const metode = document.getElementById('metode').value;
+  const detail = document.getElementById('paymentDetail');
+
+  if (metode === 'dana') {
+    detail.innerHTML = '<p>DANA: 081361109838</p>';
+  } else if (metode === 'ovo') {
+    detail.innerHTML = '<p>OVO:  KSOONG</p>';
+  } else if (metode === 'qris') {
+    detail.innerHTML = '<img src="https://ibb.co.com/Rkf1kDKJ" style="width:100%; border-radius:0;">';
+  } else {
+    detail.innerHTML = '';
+  }
+}
+
+function kirimWA() {
+    const produk = document.getElementById('produkDipilih').innerText;
+    const durasi = document.getElementById('durasi').value;
+    const pesan = `Halo admin, saya mau order:
+${produk}
+Durasi: ${durasi}`;
+
+    const nomor = '6281361109838'; // ganti nomor kamu
+    const url = `https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`;
+
+    window.open(url, '_blank');
+  }
+</script></body>
+    </html>
